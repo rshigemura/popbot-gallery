@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d20">
+<meta name="description" content="Galeria de imagens do Pop-Bot.">
+<title>Pop-Bot</title>
+<style>
+*{box-sizing:border-box}html{background:#090d20;scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 0%,#20265b 0%,#10152f 38%,#070a17 100%);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;text-align:center;padding:max(12px,env(safe-area-inset-top)) 16px 12px;background:linear-gradient(180deg,rgba(7,10,23,.96),rgba(7,10,23,.72));backdrop-filter:blur(10px)}
+header h1{margin:0;font-size:clamp(20px,4vw,30px);letter-spacing:.08em}header p{margin:3px 0 0;color:#aeb8ff;font-size:12px;letter-spacing:.12em}
+main{width:min(100%,900px);margin:0 auto;padding:12px 10px 30px}#gallery{display:grid;gap:14px}figure{margin:0;overflow:hidden;border-radius:18px;background:#10152b;box-shadow:0 8px 28px rgba(0,0,0,.28);border:1px solid rgba(174,184,255,.13)}
+figure img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;background:#080b19}
+@media(min-width:700px){main{padding:18px 22px 40px}#gallery{gap:20px}figure{border-radius:22px}figure img{max-height:88vh}}
+#loading{text-align:center;color:#aeb8ff;padding:20px;font-size:13px}
+</style></head><body>
+<header><h1>POP-BOT</h1><p>GALERIA DE IMAGENS</p></header>
+<main><section id="gallery" aria-label="Imagens do Pop-Bot"></section><div id="loading">Carregando mais imagens…</div></main>
+<script>
+const images=["images/popbot-01.jpg","images/popbot-02.jpg","images/popbot-03.jpg","images/popbot-04.jpg","images/popbot-05.jpg","images/popbot-06.jpg","images/popbot-07.jpg","images/popbot-08.jpg","images/popbot-09.jpg","images/popbot-10.jpg"];
+const gallery=document.getElementById("gallery");let batch=0;
+function addBatch(){const fragment=document.createDocumentFragment();images.forEach((src,index)=>{const figure=document.createElement("figure");const img=document.createElement("img");img.src=src;img.alt="Pop-Bot — imagem "+(index+1);img.loading=batch===0?"eager":"lazy";img.decoding="async";figure.appendChild(img);fragment.appendChild(figure)});gallery.appendChild(fragment);batch++}
+addBatch();const sentinel=document.getElementById("loading");const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))addBatch()},{rootMargin:"1200px 0px"});observer.observe(sentinel);
+</script></body></html>
