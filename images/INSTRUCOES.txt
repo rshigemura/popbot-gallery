@@ -1,0 +1,1 @@
+Coloque nesta pasta os arquivos popbot-01.jpg até popbot-10.jpg do pacote Pop-Bot.
